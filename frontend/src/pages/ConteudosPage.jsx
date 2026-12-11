@@ -167,7 +167,7 @@ export default function ConteudosPage() {
                   )}
 
                   <Divider sx={{ my: 2 }} />
-                  <Accordion elevation={0} sx={{ bgcolor: '#E9ECF0' }}>
+                  <Accordion elevation={0} sx={{ bgcolor: '#333b47', border: '1px solid #545e6e' }}>
                     <AccordionSummary expandIcon={<ExpandMore />}>
                       <Typography variant="body2" fontWeight={600}>
                         Histórico de Versões ({c.versoes.length})
@@ -175,7 +175,7 @@ export default function ConteudosPage() {
                     </AccordionSummary>
                     <AccordionDetails>
                       {c.versoes.map((v) => (
-                        <Box key={v.id} sx={{ mb: 1.5, p: 1.5, bgcolor: '#FAFBFD', borderRadius: 1, border: '1px solid #C7CDD6' }}>
+                        <Box key={v.id} sx={{ mb: 1.5, p: 1.5, bgcolor: '#313843', borderRadius: 1, border: '1px solid #545e6e' }}>
                           <Typography variant="caption" fontWeight={700} color="primary">
                             v{v.versao} — {new Date(v.created_at).toLocaleString('pt-BR')} — {v.justificativa_alteracao || 'Sem observação'}
                           </Typography>

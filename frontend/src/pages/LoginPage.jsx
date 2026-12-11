@@ -38,18 +38,36 @@ export default function LoginPage() {
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        background: 'linear-gradient(135deg, #CBD1DA 0%, #DCE0E6 55%, #CFD5DE 100%)',
+        background: 'radial-gradient(circle at top, rgba(59, 130, 246, 0.14) 0%, #2f3640 60%)',
         py: 4,
       }}
     >
       <Container maxWidth="xs">
-        <Card sx={{ p: 1.5, boxShadow: '0 12px 32px rgba(30, 36, 43, 0.12)' }}>
+        <Card sx={{ p: 1.5, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)' }}>
           <CardContent>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
-              <Avatar sx={{ bgcolor: 'primary.main', width: 56, height: 56, mb: 1.5 }}>
+              <Avatar
+                sx={{
+                  background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                  boxShadow: '0 4px 14px rgba(59, 130, 246, 0.4)',
+                  color: '#ffffff',
+                  width: 56,
+                  height: 56,
+                  mb: 1.5,
+                  borderRadius: '14px',
+                }}
+              >
                 <SchoolIcon fontSize="large" />
               </Avatar>
-              <Typography variant="h5" color="primary.dark" align="center">
+              <Typography
+                variant="h5"
+                align="center"
+                sx={{
+                  background: 'linear-gradient(to right, #f8fafc, #94a3b8)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
                 Gestão Escolar Técnica
               </Typography>
               <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 0.5 }}>
@@ -85,7 +103,7 @@ export default function LoginPage() {
               </Button>
             </Box>
 
-            <Box sx={{ mt: 3, p: 1.5, borderRadius: 2, bgcolor: '#E9ECF0', border: '1px solid #C7CDD6' }}>
+            <Box sx={{ mt: 3, p: 1.5, borderRadius: 2, bgcolor: '#313843', border: '1px solid #545e6e' }}>
               <Typography variant="caption" color="text.secondary" display="block">
                 Acesso inicial padrão: <strong>admin</strong> / <strong>admin123</strong>
               </Typography>

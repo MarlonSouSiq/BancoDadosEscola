@@ -134,9 +134,10 @@ export default function AppShell({ children }) {
         position="sticky"
         elevation={0}
         sx={{
-          bgcolor: '#2F3844',
-          borderBottom: '1px solid #232A34',
-          color: '#F4F5F7',
+          background: 'rgba(61, 69, 82, 0.88)',
+          backdropFilter: 'blur(12px)',
+          borderBottom: '1px solid #545e6e',
+          color: '#f8fafc',
         }}
       >
         <Container maxWidth="xl">
@@ -157,14 +158,32 @@ export default function AppShell({ children }) {
                 mr: 2,
               }}
             >
-              <Avatar sx={{ bgcolor: '#4F6984', width: 36, height: 36 }}>
+              <Avatar
+                sx={{
+                  background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                  boxShadow: '0 4px 14px rgba(59, 130, 246, 0.4)',
+                  color: '#ffffff',
+                  width: 38,
+                  height: 38,
+                  borderRadius: '10px',
+                }}
+              >
                 <SchoolIcon fontSize="small" />
               </Avatar>
               <Box>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.1, color: '#FFFFFF' }}>
+                <Typography
+                  variant="subtitle1"
+                  sx={{
+                    fontWeight: 700,
+                    lineHeight: 1.1,
+                    background: 'linear-gradient(to right, #f8fafc, #94a3b8)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
                   Escola Técnica
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#CBD2DC', display: 'block' }}>
+                <Typography variant="caption" sx={{ color: '#cbd5e1', display: 'block' }}>
                   ERP Educacional
                 </Typography>
               </Box>
@@ -176,9 +195,9 @@ export default function AppShell({ children }) {
                   startIcon={<DashboardIcon fontSize="small" />}
                   onClick={() => navigate('/')}
                   sx={{
-                    color: '#F4F5F7',
-                    bgcolor: location.pathname === '/' ? 'rgba(255, 255, 255, 0.14)' : 'transparent',
-                    '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' },
+                    color: location.pathname === '/' ? '#38bdf8' : '#cbd5e1',
+                    bgcolor: location.pathname === '/' ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
+                    '&:hover': { bgcolor: 'rgba(59, 130, 246, 0.14)', color: '#f8fafc' },
                   }}
                 >
                   Dashboard
@@ -193,9 +212,9 @@ export default function AppShell({ children }) {
                         endIcon={<ArrowDownIcon fontSize="small" />}
                         onClick={(e) => handleOpenMenu(group.key, e)}
                         sx={{
-                          color: '#F4F5F7',
-                          bgcolor: isActiveGroup ? 'rgba(255, 255, 255, 0.14)' : 'transparent',
-                          '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' },
+                          color: isActiveGroup ? '#38bdf8' : '#cbd5e1',
+                          bgcolor: isActiveGroup ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
+                          '&:hover': { bgcolor: 'rgba(59, 130, 246, 0.14)', color: '#f8fafc' },
                         }}
                       >
                         {group.label}
@@ -204,7 +223,7 @@ export default function AppShell({ children }) {
                         anchorEl={anchorMap[group.key]}
                         open={Boolean(anchorMap[group.key])}
                         onClose={() => handleCloseMenu(group.key)}
-                        PaperProps={{ sx: { minWidth: 220, mt: 0.5, boxShadow: '0 8px 24px rgba(30,36,43,0.16)' } }}
+                        PaperProps={{ sx: { minWidth: 220, mt: 0.5 } }}
                       >
                         {group.items.map((item) => (
                           <MenuItem
@@ -229,15 +248,16 @@ export default function AppShell({ children }) {
                 variant="outlined"
                 sx={{
                   display: { xs: 'none', sm: 'inline-flex' },
-                  color: '#E2E6EC',
-                  borderColor: 'rgba(255, 255, 255, 0.35)',
+                  color: '#38bdf8',
+                  borderColor: 'rgba(56, 189, 248, 0.4)',
+                  bgcolor: 'rgba(6, 182, 212, 0.12)',
                 }}
               />
               <Button
                 onClick={(e) => setUserMenuAnchor(e.currentTarget)}
-                sx={{ gap: 1, px: 1, color: '#F4F5F7' }}
+                sx={{ gap: 1, px: 1, color: '#f8fafc' }}
               >
-                <Avatar sx={{ width: 30, height: 30, bgcolor: '#5F6C7B', fontSize: 13 }}>
+                <Avatar sx={{ width: 30, height: 30, bgcolor: '#8b5cf6', color: '#ffffff', fontSize: 13 }}>
                   {(user?.nome || 'U').charAt(0).toUpperCase()}
                 </Avatar>
                 <Typography variant="body2" sx={{ fontWeight: 600, display: { xs: 'none', sm: 'block' } }}>
