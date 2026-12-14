@@ -1,11 +1,11 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-from app.core.config import settings
+from app.core.config import normalize_pg_url, settings
 
 
 def build_engine(database_url: str | None = None):
-    url = database_url or settings.DATABASE_URL
+    url = normalize_pg_url(database_url) if database_url else settings.normalized_database_url
     if settings.USE_SQLITE_FALLBACK and not database_url:
         sqlite_path = settings.database_dir / "escola_local.db"
         url = f"sqlite:///{sqlite_path.as_posix()}"

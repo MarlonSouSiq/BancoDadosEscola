@@ -18,7 +18,7 @@ target_metadata = Base.metadata
 def get_url() -> str:
     if settings.USE_SQLITE_FALLBACK:
         return f"sqlite:///{(settings.database_dir / 'escola_local.db').as_posix()}"
-    return settings.DATABASE_URL
+    return settings.normalized_database_url
 
 
 def run_migrations_offline() -> None:

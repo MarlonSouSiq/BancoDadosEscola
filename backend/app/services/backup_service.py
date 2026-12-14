@@ -54,12 +54,13 @@ def executar_backup(db: Session, tipo: str = "Manual", usuario_id: Optional[int]
 
         # Se PostgreSQL estiver em uso e pg_dump estiver disponível, gera também dump SQL nativo
         pg_dump_bin = shutil.which("pg_dump") or r"C:\Program Files\PostgreSQL\18\bin\pg_dump.exe"
+        norm_url = settings.normalized_database_url
         if (
             not settings.USE_SQLITE_FALLBACK
-            and settings.DATABASE_URL.startswith("postgresql")
+            and norm_url.startswith("postgresql")
             and Path(pg_dump_bin).exists()
         ):
-            clean_url = settings.DATABASE_URL.replace("+psycopg2", "")
+            clean_url = norm_url.replace("+psycopg2", "")
             sql_temp_path = settings.backups_dir / f"backup_escola_{timestamp}.sql"
             proc = subprocess.run(
                 [pg_dump_bin, clean_url, "-f", str(sql_temp_path)],

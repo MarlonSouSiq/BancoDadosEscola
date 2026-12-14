@@ -1,6 +1,19 @@
+import os
 from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _default_base_dir() -> str:
+    return r"C:\BancoDeDadosEscola" if os.name == "nt" else "/app/data"
+
+
+def normalize_pg_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://") and "+psycopg2" not in url:
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
 
 
 class Settings(BaseSettings):
@@ -19,7 +32,8 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
 
-    BASE_DIR: str = r"C:\BancoDeDadosEscola"
+    BASE_DIR: str = _default_base_dir()
+    FRONTEND_DIST_DIR: str = ""
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
 
     AUTO_RUN_MIGRATIONS: bool = True
@@ -58,6 +72,22 @@ class Settings(BaseSettings):
     @property
     def documentacao_dir(self) -> Path:
         return self.base_path / "documentacao"
+
+    @property
+    def normalized_database_url(self) -> str:
+        return normalize_pg_url(self.DATABASE_URL)
+
+    @property
+    def frontend_dist_path(self) -> Path | None:
+        candidates = []
+        if self.FRONTEND_DIST_DIR:
+            candidates.append(Path(self.FRONTEND_DIST_DIR))
+        candidates.append(Path("/app/frontend_dist"))
+        candidates.append(Path(__file__).resolve().parents[3] / "frontend" / "dist")
+        for p in candidates:
+            if p.exists() and (p / "index.html").exists():
+                return p
+        return None
 
     @property
     def cors_origins_list(self) -> List[str]:
